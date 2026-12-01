@@ -1,65 +1,48 @@
 [gd_scene format=3 uid="uid://dj3044kucojph"]
 
-[ext_resource type="Script" path="res://scripts/ui/start_screen.gd" id="1_start"]
-[ext_resource type="Texture2D" path="res://assets/ui/design_2026_10/menu_background__r01.png" id="3_background"]
-[ext_resource type="Script" path="res://scripts/ui/gothic_title_button.gd" id="4_button"]
-[ext_resource type="Script" path="res://scripts/ui/title_composition.gd" id="5_composition"]
-[ext_resource type="Texture2D" path="res://assets/ui/design_2026_10/character_protagonist.png" id="6_character"]
+[ext_resource type="Script" uid="uid://cgoxe155edlap" path="res://scripts/ui/start_screen.gd" id="1_start"]
+[ext_resource type="Texture2D" uid="uid://bqokyvstrwqpd" path="res://assets/ui/design_2026_10/menu_background.png" id="2_s037r"]
+[ext_resource type="Script" uid="uid://0p4cs1s0iiyv" path="res://scripts/ui/gothic_title_button.gd" id="4_button"]
+[ext_resource type="Texture2D" uid="uid://dwe7qknxnh0bd" path="res://assets/ui/design_2026_10/menu_subject.png" id="4_h7m14"]
+[ext_resource type="Texture2D" uid="uid://cmyrq0qinlaia" path="res://assets/ui/design_2026_10/menu_title.png" id="5_6h8hs"]
+[ext_resource type="Script" uid="uid://bps4uniqc4eri" path="res://scripts/ui/title_composition.gd" id="5_composition"]
+[ext_resource type="PackedScene" uid="uid://bkcxqbaisbqmh" path="res://scenes/ui/new_game_panel.tscn" id="7_new_slots"]
+[ext_resource type="Texture2D" uid="uid://rjukmhgr7w7a" path="res://assets/ui/design_2026_10/menu_papa.png" id="7_r8v1o"]
+[ext_resource type="PackedScene" uid="uid://chxdieffgnnk4" path="res://scenes/ui/load_game_panel.tscn" id="8_load_slots"]
+[ext_resource type="PackedScene" uid="uid://pxi7rsv8nymi" path="res://scenes/ui/settings/settings_screen.tscn" id="9_settings"]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/new_game_panel.tscn" id="7_new_slots"]
-[ext_resource type="PackedScene" path="res://scenes/ui/load_game_panel.tscn" id="8_load_slots"]
+[sub_resource type="StyleBoxEmpty" id="TitleEmpty"]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/settings/settings_screen.tscn" id="9_settings"]
+[sub_resource type="StyleBoxFlat" id="TitleHover"]
+bg_color = Color(0.26, 0.2, 0.31, 0.65)
 
-[sub_resource type="StyleBoxFlat" id="StyleButton"]
-content_margin_left = 42.0
-content_margin_right = 50.0
-bg_color = Color(0.035, 0.008, 0.035, 0.96)
-border_width_left = 5
-border_width_top = 1
-border_width_bottom = 1
-border_color = Color(0.43, 0.055, 0.12, 0.78)
+[sub_resource type="Theme" id="TitleTheme"]
+default_font_size = 18
+Button/colors/font_color = Color(0.952941, 0.92549, 0.87451, 1)
+Button/colors/font_disabled_color = Color(0.611765, 0.584314, 0.643137, 1)
+Button/colors/font_focus_color = Color(0.952941, 0.92549, 0.87451, 1)
+Button/colors/font_hover_color = Color(0.952941, 0.92549, 0.87451, 1)
+Button/colors/font_pressed_color = Color(0.952941, 0.92549, 0.87451, 1)
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("TitleEmpty")
+Button/styles/focus = SubResource("TitleEmpty")
+Button/styles/hover = SubResource("TitleHover")
+Button/styles/normal = SubResource("TitleEmpty")
+Button/styles/pressed = SubResource("TitleHover")
+TitlePlainButton/base_type = &"Button"
+TitlePlainButton/styles/hover = SubResource("TitleEmpty")
+TitlePlainButton/styles/pressed = SubResource("TitleEmpty")
 
-[sub_resource type="StyleBoxFlat" id="StyleButtonPressed"]
-content_margin_left = 48.0
-content_margin_right = 50.0
-bg_color = Color(0.22, 0.012, 0.14, 1)
-border_width_left = 8
-border_width_top = 1
-border_width_bottom = 1
-border_color = Color(1, 0.39, 0.1, 1)
+[sub_resource type="Gradient" id="TitleGradient"]
+colors = PackedColorArray(0.04, 0.035, 0.067, 0.8, 0.04, 0.035, 0.067, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleButtonHover"]
-content_margin_left = 46.0
-content_margin_right = 50.0
-bg_color = Color(0.15, 0.012, 0.105, 0.985)
-border_width_left = 8
-border_width_top = 1
-border_width_bottom = 1
-border_color = Color(0.94, 0.24, 0.08, 0.96)
-shadow_color = Color(0.45, 0.01, 0.24, 0.6)
-shadow_size = 6
+[sub_resource type="GradientTexture2D" id="TitleShadeTexture"]
+gradient = SubResource("TitleGradient")
+fill_to = Vector2(0.68, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleButtonDisabled"]
-content_margin_left = 42.0
-content_margin_right = 50.0
-bg_color = Color(0.026, 0.018, 0.032, 0.82)
-border_width_left = 5
-border_width_top = 1
-border_width_bottom = 1
-border_color = Color(0.17, 0.055, 0.09, 0.62)
-
-[sub_resource type="StyleBoxFlat" id="StyleFocus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.76, 0.35, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="SystemFont" id="TitleFont"]
+font_names = PackedStringArray("Georgia", "serif")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleModal"]
 bg_color = Color(0.035, 0.012, 0.052, 0.985)
@@ -75,39 +58,6 @@ corner_radius_bottom_left = 6
 shadow_color = Color(0, 0, 0, 0.72)
 shadow_size = 28
 
-[sub_resource type="StyleBoxEmpty" id="TitleEmpty"]
-
-[sub_resource type="StyleBoxFlat" id="TitleHover"]
-bg_color = Color(0.26, 0.20, 0.31, 0.65)
-
-[sub_resource type="Theme" id="TitleTheme"]
-default_font_size = 18
-Button/colors/font_color = Color(0.952941, 0.92549, 0.87451, 1)
-Button/colors/font_hover_color = Color(0.952941, 0.92549, 0.87451, 1)
-Button/colors/font_pressed_color = Color(0.952941, 0.92549, 0.87451, 1)
-Button/colors/font_focus_color = Color(0.952941, 0.92549, 0.87451, 1)
-Button/colors/font_disabled_color = Color(0.611765, 0.584314, 0.643137, 1)
-Button/constants/outline_size = 0
-Button/styles/normal = SubResource("TitleEmpty")
-Button/styles/disabled = SubResource("TitleEmpty")
-Button/styles/focus = SubResource("TitleEmpty")
-Button/styles/hover = SubResource("TitleHover")
-Button/styles/pressed = SubResource("TitleHover")
-TitlePlainButton/base_type = &"Button"
-TitlePlainButton/styles/hover = SubResource("TitleEmpty")
-TitlePlainButton/styles/pressed = SubResource("TitleEmpty")
-
-[sub_resource type="SystemFont" id="TitleFont"]
-font_names = PackedStringArray("Georgia", "serif")
-
-[sub_resource type="Gradient" id="TitleGradient"]
-colors = PackedColorArray(0.04, 0.035, 0.067, 0.8, 0.04, 0.035, 0.067, 0)
-
-[sub_resource type="GradientTexture2D" id="TitleShadeTexture"]
-gradient = SubResource("TitleGradient")
-fill_from = Vector2(0, 0)
-fill_to = Vector2(0.68, 0)
-
 [node name="StartScreen" type="Control" unique_id=1595564561]
 layout_mode = 3
 anchors_preset = 15
@@ -120,16 +70,21 @@ script = ExtResource("1_start")
 [node name="TitleBackground" type="TextureRect" parent="." unique_id=918017766]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = -0.03
 anchor_top = -0.03
 anchor_right = 1.03
 anchor_bottom = 1.03
+offset_left = 7.9999924
+offset_top = 8.000004
+offset_right = -11.199951
+offset_bottom = -2.8000488
 mouse_filter = 2
-texture = ExtResource("3_background")
+texture = ExtResource("2_s037r")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="HtmlTitleComposition" type="Control" parent="."]
+[node name="HtmlTitleComposition" type="Control" parent="." unique_id=291003914]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,28 +95,37 @@ mouse_filter = 2
 theme = SubResource("TitleTheme")
 script = ExtResource("5_composition")
 
-[node name="TitleShade" type="TextureRect" parent="HtmlTitleComposition"]
+[node name="TitleShade" type="TextureRect" parent="HtmlTitleComposition" unique_id=1771344438]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("TitleShadeTexture")
 expand_mode = 1
 
-[node name="TitleProtagonist" type="TextureRect" parent="HtmlTitleComposition"]
+[node name="TitleProtagonist" type="TextureRect" parent="HtmlTitleComposition" unique_id=2080193084]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.43
 anchor_top = 0.02
 anchor_right = 1.0
 anchor_bottom = 1.42
+offset_left = -849.60004
+offset_top = -29.600006
+offset_right = 14.400024
+offset_bottom = -440.0
 mouse_filter = 2
-texture = ExtResource("6_character")
+texture = ExtResource("4_h7m14")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleMenuLayout" type="VBoxContainer" parent="HtmlTitleComposition"]
+[node name="TitleMenuLayout" type="VBoxContainer" parent="HtmlTitleComposition" unique_id=1513168226]
+z_index = 10
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.13
 anchor_top = 0.14
 anchor_right = 0.42
@@ -176,11 +140,13 @@ mouse_filter = 2
 
 [node name="Logo" type="Label" parent="HtmlTitleComposition/TitleMenuLayout/LogoStack" unique_id=1138131018]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.960784, 0.941176, 0.898039, 1)
 theme_override_colors/font_shadow_color = Color(0.02, 0.005, 0.04, 0.95)
 theme_override_colors/font_outline_color = Color(0.035, 0.01, 0.055, 0.98)
@@ -189,21 +155,33 @@ theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = SubResource("TitleFont")
 theme_override_font_sizes/font_size = 64
-text = "아빠,\n왜 안 와?"
+text = "아빠,
+왜 안 와?"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="LogoMenuGap" type="Control" parent="HtmlTitleComposition/TitleMenuLayout"]
+[node name="TiltleLogoImage" type="TextureRect" parent="HtmlTitleComposition/TitleMenuLayout/LogoStack" unique_id=1235185635]
+layout_mode = 0
+offset_left = -248.0
+offset_top = -154.0
+offset_right = 1672.0
+offset_bottom = 926.0
+mouse_filter = 2
+texture = ExtResource("5_6h8hs")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="LogoMenuGap" type="Control" parent="HtmlTitleComposition/TitleMenuLayout" unique_id=22075223]
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TitleMenuScroll" type="ScrollContainer" parent="HtmlTitleComposition/TitleMenuLayout"]
+[node name="TitleMenuScroll" type="ScrollContainer" parent="HtmlTitleComposition/TitleMenuLayout" unique_id=1112662559]
 layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="Menu" type="VBoxContainer" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll" unique_id=81095006]
 unique_name_in_owner = true
@@ -224,10 +202,10 @@ menu_index = "02"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "계속하기"
-disabled = true
 tooltip_text = "유효한 저장 데이터가 없습니다"
+theme_override_font_sizes/font_size = 26
+disabled = true
+text = "계속하기"
 script = ExtResource("4_button")
 menu_index = "01"
 
@@ -235,20 +213,20 @@ menu_index = "01"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "불러오기"
-disabled = true
 tooltip_text = "유효한 저장 데이터가 없습니다"
+theme_override_font_sizes/font_size = 26
+disabled = true
+text = "불러오기"
 script = ExtResource("4_button")
 menu_index = "03"
 
-[node name="GalleryButton" type="Button" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu"]
+[node name="GalleryButton" type="Button" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu" unique_id=1876778383]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+theme_type_variation = &"TitlePlainButton"
 theme_override_font_sizes/font_size = 26
 text = "감상 기록"
-theme_type_variation = &"TitlePlainButton"
 
 [node name="SettingsButton" type="Button" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu" unique_id=2041748432]
 unique_name_in_owner = true
@@ -278,14 +256,14 @@ script = ExtResource("4_button")
 menu_index = "INFO"
 chrome_role = "secondary"
 
-[node name="ImportButton" type="Button" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu"]
+[node name="ImportButton" type="Button" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu" unique_id=953640239]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
+theme_type_variation = &"TitlePlainButton"
 theme_override_font_sizes/font_size = 18
 text = "데모 저장 가져오기"
-theme_type_variation = &"TitlePlainButton"
 
 [node name="TitleStatus" type="Label" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu" unique_id=1215185617]
 unique_name_in_owner = true
@@ -295,12 +273,22 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.68, 0.55, 1)
 autowrap_mode = 3
 
-[node name="SaveAvailabilityHint" type="Label" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu"]
+[node name="SaveAvailabilityHint" type="Label" parent="HtmlTitleComposition/TitleMenuLayout/TitleMenuScroll/Menu" unique_id=403546637]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.756863, 0.713726, 0.780392, 1)
 text = "유효한 저장 데이터가 없습니다"
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="TitlePapa" type="TextureRect" parent="HtmlTitleComposition" unique_id=195875117]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 1920.0
+offset_bottom = 1079.0
+mouse_filter = 2
+texture = ExtResource("7_r8v1o")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Footer" type="MarginContainer" parent="." unique_id=1430234172]
 layout_mode = 1
@@ -327,15 +315,13 @@ theme_override_colors/font_color = Color(0.54, 0.65, 0.78, 0.8)
 theme_override_font_sizes/font_size = 13
 text = "UI_TITLE · 콘셉트 빌드"
 
-
 [node name="VersionLabel" type="Label" parent="Footer/FooterRow" unique_id=71740207]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.46, 0.5, 0.58, 0.8)
 theme_override_font_sizes/font_size = 13
-horizontal_alignment = 2
 text = "개발 빌드 0.0.0"
-
+horizontal_alignment = 2
 
 [node name="ModalLayer" type="Control" parent="." unique_id=1726455755]
 layout_mode = 1
@@ -364,34 +350,36 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="NewGamePanel" parent="ModalLayer/SlotPanel" instance=ExtResource("7_new_slots")]
+[node name="NewGamePanel" parent="ModalLayer/SlotPanel" unique_id=2064355192 instance=ExtResource("7_new_slots")]
 layout_mode = 1
 
-[node name="Background" parent="ModalLayer/SlotPanel/NewGamePanel" index="0"]
+[node name="Background" parent="ModalLayer/SlotPanel/NewGamePanel" index="0" unique_id=544935533]
 visible = false
 
-[node name="LoadGamePanel" parent="ModalLayer/SlotPanel" instance=ExtResource("8_load_slots")]
+[node name="LoadGamePanel" parent="ModalLayer/SlotPanel" unique_id=765914496 instance=ExtResource("8_load_slots")]
 visible = false
 layout_mode = 1
 
-[node name="Background" parent="ModalLayer/SlotPanel/LoadGamePanel" index="0"]
+[node name="Background" parent="ModalLayer/SlotPanel/LoadGamePanel" index="0" unique_id=1099441991]
 visible = false
 
-[node name="FirstRunPanel" parent="ModalLayer" instance=ExtResource("9_settings")]
+[node name="FirstRunPanel" parent="ModalLayer" unique_id=750186185 instance=ExtResource("9_settings")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="Background" parent="ModalLayer/FirstRunPanel/Surface" index="0"]
+[node name="Background" parent="ModalLayer/FirstRunPanel/Surface" parent_id_path=PackedInt32Array(750186185, 866409181) index="0" unique_id=767309806]
 visible = false
 
-[node name="SettingsPanel" parent="ModalLayer" instance=ExtResource("9_settings")]
+[node name="SettingsPanel" parent="ModalLayer" unique_id=1482119797 instance=ExtResource("9_settings")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="Background" parent="ModalLayer/SettingsPanel/Surface" index="0"]
+[node name="Background" parent="ModalLayer/SettingsPanel/Surface" parent_id_path=PackedInt32Array(1482119797, 866409181) index="0" unique_id=767309806]
 visible = false
 
 [node name="ContentPanel" type="PanelContainer" parent="ModalLayer" unique_id=1400670148]
@@ -608,4 +596,14 @@ layout_mode = 2
 [editable path="ModalLayer/SlotPanel/NewGamePanel"]
 [editable path="ModalLayer/SlotPanel/LoadGamePanel"]
 [editable path="ModalLayer/FirstRunPanel"]
+[editable path="ModalLayer/FirstRunPanel/Surface/ContentScroll/Pages/Accessibility"]
+[editable path="ModalLayer/FirstRunPanel/Surface/ContentScroll/Pages/Display"]
+[editable path="ModalLayer/FirstRunPanel/Surface/ContentScroll/Pages/Audio"]
+[editable path="ModalLayer/FirstRunPanel/Surface/ContentScroll/Pages/Controls"]
+[editable path="ModalLayer/FirstRunPanel/Surface/ContentScroll/Pages/Language"]
 [editable path="ModalLayer/SettingsPanel"]
+[editable path="ModalLayer/SettingsPanel/Surface/ContentScroll/Pages/Accessibility"]
+[editable path="ModalLayer/SettingsPanel/Surface/ContentScroll/Pages/Display"]
+[editable path="ModalLayer/SettingsPanel/Surface/ContentScroll/Pages/Audio"]
+[editable path="ModalLayer/SettingsPanel/Surface/ContentScroll/Pages/Controls"]
+[editable path="ModalLayer/SettingsPanel/Surface/ContentScroll/Pages/Language"]
