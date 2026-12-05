@@ -95,6 +95,7 @@ var _slot_summaries: Dictionary = {}
 var _latest_slot_id := ""
 var _slot_mode := "load"
 var _pending_overwrite_slot := ""
+var _slot_mouse_filters_before_overwrite: Array[Dictionary] = []
 var _focus_before_modal: Control
 var _input_suspended := false
 var _focus_before_suspend: Control
@@ -690,6 +691,27 @@ func _apply_profile() -> void:
 		_gallery_button.add_theme_font_size_override("font_size", roundi(_title_base_fonts[_gallery_button] * text_scale))
 		_gallery_button.custom_minimum_size.y = _title_base_heights[_gallery_button] + 16 * (text_scale - 1)
 
+# Keep the slot page visually present while its controls
+# cannot intercept input intended for the overwrite confirmation.
+func _set_slot_click_through(enabled: bool) -> void:
+	if enabled:
+		if not _slot_mouse_filters_before_overwrite.is_empty():
+			return
+		var controls: Array[Control] = [_slot_panel]
+		for child in _slot_panel.find_children("*", "Control", true, false):
+			controls.append(child as Control)
+		for control in controls:
+			_slot_mouse_filters_before_overwrite.append({
+				"control": control,
+				"filter": control.mouse_filter
+			})
+			control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		for entry in _slot_mouse_filters_before_overwrite:
+			var control: Control = entry.control
+			if is_instance_valid(control):
+				control.mouse_filter = entry.filter
+		_slot_mouse_filters_before_overwrite.clear()
 
 func _open_modal(panel: Control, focus_target: Control, remember_focus: bool = true) -> void:
 	if is_instance_valid(_gallery_notebook_button): _gallery_notebook_button.hide()
@@ -698,12 +720,32 @@ func _open_modal(panel: Control, focus_target: Control, remember_focus: bool = t
 	if remember_focus:
 		var current_focus := get_viewport().gui_get_focus_owner()
 		_focus_before_modal = current_focus if current_focus is Control else _new_game_button
+	var keep_slot_panel := panel == _overwrite_panel and _slot_panel.visible
+	if keep_slot_panel:
+		_slot_panel.modulate = Color(0.45, 0.45, 0.45, 1.0)
+		$HtmlTitleComposition.modulate = Color(0.45, 0.45, 0.45, 1.0)
+	else:
+		_slot_panel.modulate = Color.WHITE
+		$HtmlTitleComposition.modulate = Color.WHITE
 	for modal in _modal_panels():
-		modal.visible = modal == panel
+		modal.visible = modal == panel or (keep_slot_panel and modal == _slot_panel)
+	if keep_slot_panel:
+		_overwrite_panel.z_index = maxi(
+			_overwrite_panel.z_index,
+			_slot_panel.z_index + 1
+		)
+		_overwrite_panel.get_parent().move_child(
+			_overwrite_panel,
+			_overwrite_panel.get_parent().get_child_count() - 1
+		)
+	elif not _slot_mouse_filters_before_overwrite.is_empty():
+		_set_slot_click_through(false)
 	_dimmer.color = paper_modal_dimmer_color if panel in [_slot_panel, _settings_panel, _first_run_panel] else _default_dimmer_color
 	_dimmer.visible = true
 	panel.visible = true
 	_apply_input_scope()
+	if keep_slot_panel:
+		_set_slot_click_through(true)
 	_restore_scoped_focus.call_deferred(focus_target)
 
 
@@ -713,6 +755,9 @@ func _close_modal() -> void:
 	if is_instance_valid(_gallery_controls): _gallery_controls.hide()
 	for modal in _modal_panels():
 		modal.visible = false
+	_slot_panel.modulate = Color.WHITE
+	$HtmlTitleComposition.modulate = Color.WHITE
+	_set_slot_click_through(false)
 	_dimmer.visible = false
 	_dimmer.color = _default_dimmer_color
 	_apply_input_scope()
@@ -720,6 +765,8 @@ func _close_modal() -> void:
 
 
 func _active_modal() -> Control:
+	if _overwrite_panel.visible:
+		return _overwrite_panel
 	for modal in _modal_panels():
 		if modal.visible:
 			return modal
