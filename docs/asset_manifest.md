@@ -27,9 +27,9 @@ manifest 한 행은 독립적으로 검토·승인할 수 있는 **deliverable u
 | 필드 | 규칙 |
 | --- | --- |
 | `asset_id` | 고유 ASCII ID, 발급 후 의미 재사용 금지 |
-| `source_entity_id` | location, object, character, UI 또는 event ID |
-| `asset_type` | `background`, `world_overlay`, `object_state`, `character_sheet`, `portrait_set`, `pose_set`, `character_overlay`, `ui`, `ambient_audio` 등 |
-| `variant` | base, phase, screen 또는 상태 묶음 이름 |
+| `source_entity_id` | location, object, character, UI, event 또는 재생 목록 ID |
+| `asset_type` | `background`, `world_overlay`, `object_state`, `character_sheet`, `portrait_set`, `pose_set`, `character_overlay`, `ui`, `ambient_audio`, `bgm` 등 |
+| `variant` | base, phase, screen, 상태 묶음 또는 `playlist_track` 등 세부 유형 |
 | `build_scope` | `demo_full`, `full_only`, `store_only` |
 | `required` | 제품 경로에 필요한 deliverable이면 `true` |
 | `unit_count` | 행이 포함하는 실제 검토 단위 수, 미분해 상태는 1 |
@@ -58,7 +58,9 @@ manifest 한 행은 독립적으로 검토·승인할 수 있는 **deliverable u
 | 공통 기술 자산 | font 3, shader 4 | 7 | PLANNED |
 | Steam 상점 | package 9 | 9, screenshot `unit_count=5` 포함 | PLANNED |
 
-전체 기준선은 330행이다. `store_only`를 제외한 데모 대상은 217행·316 unit, 본편 대상은 321행·420 unit이다. 현 시점에는 최종 export와 승인 근거가 없으므로 모든 행은 `PLANNED`, `is_placeholder=true`다. 이는 실제 임시 에셋 비율이 100%라는 뜻이며, 데모 완료를 주장할 수 없음을 명확히 보여 준다.
+2026-07-31 초기 기준선은 330행이었다. 데모(`demo_full`) 217행·316 unit, 본편(`store_only` 제외) 321행·420 unit이었다.
+
+현재는 데모 BGM 2곡을 더해 총 332행·435 unit이다. 데모는 219행·318 unit, 본편은 323행·422 unit이다. 오디오 99행은 VS 19행, 데모 잔여 52행, 본편 전용 28행으로 나뉜다. 최종 export와 승인 근거가 없어 모든 행은 `PLANNED`, `is_placeholder=true`다.
 
 2026-08-01에 `BATCH-VS01` 대표 제작 의뢰 3건을 작성했고, 2026-08-29에 ART·AUD·CNT의 10개 의뢰가 모두 `ACCEPTED`로 전환됐다. ART·CNT는 팀 전체 수락 패키지 2주, AUD는 1개월의 경과 공수를 회신했으나 개별 의뢰 배분과 첫 검토일은 아직 재산정 대기다. 실제 제작 파일·작업 증거는 없으므로 manifest 행은 계속 `PLANNED`다. 실제 작업을 시작할 때만 해당 행 또는 합의한 subset의 evidence에 `request_id`를 기록하고 `WORKING`으로 전이한다.
 
@@ -68,7 +70,7 @@ manifest 한 행은 독립적으로 검토·승인할 수 있는 **deliverable u
 | --- | ---: | ---: | ---: | ---: | --- |
 | `210` | 229 | 332 | 144 | 243 | 아트·캐릭터·배경·UI |
 | `nana` | 0 | 0 | 0 | 0 | 아트 구성원, 현재 manifest 미배정 |
-| `NOne` | 97 | 97 | 69 | 69 | BGM·환경음·효과음 |
+| `NOne` | 99 | 99 | 71 | 71 | BGM·환경음·효과음 |
 | `beru` | 4 | 4 | 4 | 4 | shader·기술 자산 |
 
 이 수량은 제작 공수가 아니다. portrait set의 10 unit과 단일 SFX의 1 unit은 같은 시간이 들지 않으며, 수정 횟수·통합·접근성 변형도 아직 계측되지 않았다. 특히 `210`의 데모 242 unit을 일정상 완료 가능하다고 간주해서는 안 된다. 아트 구성원 `nana`에게 배정된 행이 0인 상태 역시 의도된 무배정인지 단순 기준선 생성 결과인지 capacity 입력 때 확인하고, 실제 책임을 나눌 때 owner·reviewer를 함께 갱신한다.
@@ -160,6 +162,8 @@ PLANNED
 ### 오디오
 
 - ambient loop, BGM, SFX와 UI cue를 분리한다.
+- 공간별 `AUD_AMB_*` ID 39개는 그대로 둔다. 이동 공간 7곳이 `AUD_AMB_M2_UPPER_HALL`의 기본음을 공유하므로 기본음 마스터는 33개다. 장소별 효과와 자막은 각 ID로 추적한다.
+- P1~D4 공용 BGM은 `BGM_S0_ROUTINE` → `BGM_S1_SUSPICION` → `BGM_S2_LEAK` → `BGM_PRE_D5_04` → `BGM_PRE_D5_05` 순서로 반복한다. 다섯 곡의 `variant`는 `playlist_track`이다. 기존 3곡은 소스 ID를 유지하고 새 2곡의 소스는 `PRE_D5_PLAYLIST`로 기록한다.
 - loop point, loudness, 동시 발음 우선순위와 감각 자막 ID를 승인 근거에 둔다.
 - 음량 0에서도 진행 가능한지 QA ID를 연결한다.
 
@@ -170,7 +174,7 @@ PLANNED
 - 오브젝트별 실제 상태 수와 캐릭터별 최종 표정·포즈 수.
 - 각 `world_overlay` pack에 포함되는 실제 S0~S5 variant 수.
 - 주요 전환 8개 밖의 선택 관계·짧은 반응 전용 animation 필요 여부.
-- 오디오 cue registry와 manifest 58개 BGM·SFX·서명·퍼즐·전환 행의 일대일 매핑.
+- 오디오 cue registry와 manifest 60개 BGM·SFX·서명·퍼즐·전환 행의 일대일 매핑.
 - 상점 규격 확정 뒤 capsule·trailer export variant 수.
 
 `GGB-REV-2026-0011`의 “manifest 부재”는 문서 단계에서 해결됐다. 다만 위 `unit_count` 잠금과 실제 승인·통합은 각각 데모·본편 에셋 게이트에서 검증한다.
