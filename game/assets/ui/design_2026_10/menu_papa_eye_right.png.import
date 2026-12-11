@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rjukmhgr7w7a"
-path="res://.godot/imported/menu_papa.png-4f0496836bda3c5b88569bf83c3ba493.ctex"
+uid="uid://dawbalna7qlgp"
+path="res://.godot/imported/menu_papa_eye_right.png-ec458b4129146eaa210b95fca546ce87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/design_2026_10/menu_papa.png"
-dest_files=["res://.godot/imported/menu_papa.png-4f0496836bda3c5b88569bf83c3ba493.ctex"]
+source_file="res://assets/ui/design_2026_10/menu_papa_eye_right.png"
+dest_files=["res://.godot/imported/menu_papa_eye_right.png-ec458b4129146eaa210b95fca546ce87.ctex"]
 
 [params]
 

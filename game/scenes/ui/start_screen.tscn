@@ -6,10 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://dwe7qknxnh0bd" path="res://assets/ui/design_2026_10/menu_subject.png" id="4_h7m14"]
 [ext_resource type="Texture2D" uid="uid://cmyrq0qinlaia" path="res://assets/ui/design_2026_10/menu_title.png" id="5_6h8hs"]
 [ext_resource type="Script" uid="uid://bps4uniqc4eri" path="res://scripts/ui/title_composition.gd" id="5_composition"]
+[ext_resource type="Texture2D" uid="uid://c1dua0chf0rvc" path="res://assets/ui/design_2026_10/menu_papa_empty_eyes.png" id="7_6h8hs"]
 [ext_resource type="PackedScene" uid="uid://bkcxqbaisbqmh" path="res://scenes/ui/new_game_panel.tscn" id="7_new_slots"]
-[ext_resource type="Texture2D" uid="uid://rjukmhgr7w7a" path="res://assets/ui/design_2026_10/menu_papa.png" id="7_r8v1o"]
 [ext_resource type="PackedScene" uid="uid://chxdieffgnnk4" path="res://scenes/ui/load_game_panel.tscn" id="8_load_slots"]
+[ext_resource type="Script" uid="uid://5xcdx6awj1ww" path="res://scenes/ui/title_papa.gd" id="8_r8v1o"]
+[ext_resource type="Texture2D" uid="uid://bxhakwx2iih08" path="res://assets/ui/design_2026_10/menu_papa_eye_left.png" id="9_r8v1o"]
 [ext_resource type="PackedScene" uid="uid://pxi7rsv8nymi" path="res://scenes/ui/settings/settings_screen.tscn" id="9_settings"]
+[ext_resource type="Texture2D" uid="uid://dj00vngfsq58t" path="res://assets/ui/design_2026_10/menu_quit_game.png" id="9_v80uv"]
+[ext_resource type="Texture2D" uid="uid://dawbalna7qlgp" path="res://assets/ui/design_2026_10/menu_papa_eye_right.png" id="10_v80uv"]
 
 [sub_resource type="StyleBoxEmpty" id="TitleEmpty"]
 
@@ -114,9 +118,9 @@ anchor_top = 0.02
 anchor_right = 1.0
 anchor_bottom = 1.42
 offset_left = -849.60004
-offset_top = -29.600006
-offset_right = 14.400024
-offset_bottom = -440.0
+offset_top = -33.600006
+offset_right = 135.0
+offset_bottom = -411.59998
 mouse_filter = 2
 texture = ExtResource("4_h7m14")
 expand_mode = 1
@@ -280,14 +284,57 @@ text = "유효한 저장 데이터가 없습니다"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="TitlePapa" type="TextureRect" parent="HtmlTitleComposition" unique_id=195875117]
+[node name="LeftEye" type="TextureRect" parent="HtmlTitleComposition" unique_id=1495961257]
+z_as_relative = false
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-texture = ExtResource("7_r8v1o")
+offset_left = 429.0
+offset_top = 830.0
+offset_right = 789.0
+offset_bottom = 1032.5
+texture = ExtResource("9_r8v1o")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="RightEye" type="TextureRect" parent="HtmlTitleComposition" unique_id=1966507346]
+z_as_relative = false
+layout_mode = 0
+offset_left = 761.0
+offset_top = 851.0
+offset_right = 1121.0
+offset_bottom = 1053.5
+texture = ExtResource("10_v80uv")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="QuitPeek" type="TextureRect" parent="HtmlTitleComposition" unique_id=541037227]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 526.0
+offset_right = 968.0
+offset_bottom = 728.5
+texture = ExtResource("9_v80uv")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TitlePapa" type="TextureRect" parent="HtmlTitleComposition" unique_id=195875117]
+z_index = 1
+layout_mode = 0
+offset_left = 80.0
+offset_top = 48.0
+offset_right = 2000.0
+offset_bottom = 1128.0
+mouse_filter = 2
+texture = ExtResource("7_6h8hs")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("8_r8v1o")
+
+[node name="PapaHoverArea" type="TextureRect" parent="HtmlTitleComposition" unique_id=1968931953]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 578.0
+offset_right = 1107.0
+offset_bottom = 912.0
 
 [node name="Footer" type="MarginContainer" parent="." unique_id=1430234172]
 layout_mode = 1
@@ -323,6 +370,7 @@ text = "개발 빌드 0.0.0"
 horizontal_alignment = 2
 
 [node name="ModalLayer" type="Control" parent="." unique_id=1726455755]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
