@@ -189,9 +189,7 @@ Master
 | cue group | world state | 기능 |
 | --- | --- | --- |
 | `BGM_TITLE` | title | 저택의 주제 제시, 엔딩 가치 선취 금지 |
-| `BGM_S0_ROUTINE` | S0 | 정갈한 일상, 완전 해결감 금지 |
-| `BGM_S1_SUSPICION` | S1 | 반복 잔향 |
-| `BGM_S2_LEAK` | S2 | 고딕·기계 layer 교차 |
+| `BGM_S0_ROUTINE` → `BGM_S1_SUSPICION` → `BGM_S2_LEAK` → `BGM_PRE_D5_04` → `BGM_PRE_D5_05` | P1~D4 공용 | 각 곡은 한 번 재생하고 목록 전체를 반복. 방 이동·정상 리셋·S0~S2 변경에도 현재 곡과 재생 위치 유지 |
 | `BGM_D5_BREAK` | D5 | 전환, 광과민 대체와 timing 공유 |
 | `BGM_S3_FRACTURE` | E_HUB | 불안은 유지하되 카운트다운처럼 들리지 않음 |
 | `BGM_S3_FRACTURE` + `E5_SETTLEMENT` variant | E5 | 같은 asset의 LOW~ALL 편곡 variant; 편성만 변화 |
@@ -200,7 +198,7 @@ Master
 | `BGM_S5_STAY` | 잔류 | 안락한 굿엔딩 cadence 금지 |
 | `BGM_CREDITS` | 공통 | 두 엔딩 공통 주제 회수 |
 
-일반 fade는 1.0~2.5초, 방 ambient는 0.3~1.0초를 시작값으로 사용한다. D5와 EDC는 event marker를 사용하되 프레임률에 종속하지 않는다.
+공용 목록의 곡 사이는 1.5~2초, 방 이동으로 기본음이 바뀔 때는 0.5~1.5초를 전환의 시작값으로 삼는다. 기본음을 공유하는 이동 공간 사이에서는 방 효과만 교체한다. D5에서는 공용 목록을 중단하고 `BGM_D5_BREAK`를 한 번 시작한다. D5와 EDC의 전환은 사건 마커에 맞춘다. [AUD ID 사용처·호출표](requests/audio/05_AUD_ID_사용처_호출표.md)
 
 `E5_SETTLEMENT`는 현재 `BGM_S3_FRACTURE`의 편곡·stem variant다. 독립 loop와 별도 승인 단위가 필요하다고 실측되면 새 manifest 행을 발급하고 임의 파일명만 늘리지 않는다.
 

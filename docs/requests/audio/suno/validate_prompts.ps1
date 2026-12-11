@@ -69,7 +69,7 @@ foreach ($file in $promptFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $target))) { $failures.Add("LINK: $($file.Name) -> $target") }
     }
 }
-if ($expected.Count -ne 97) { $failures.Add("EXPECTED_PARENT_COUNT: $($expected.Count), review scope") }
+if ($expected.Count -ne 99) { $failures.Add("EXPECTED_PARENT_COUNT: $($expected.Count), review scope") }
 if ($failures.Count -gt 0) {
     $failures | ForEach-Object { Write-Output $_ }
     throw "Prompt validation failed: $($failures.Count) issue(s)."

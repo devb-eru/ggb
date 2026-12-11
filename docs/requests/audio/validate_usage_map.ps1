@@ -62,8 +62,8 @@ foreach ($cueName in @('SLEEP', 'COMMIT', 'CUT', 'MORNING')) {
 }
 $runtimeRows = @([regex]::Matches($usageText, '(?m)^\| `(?<id>(?:AUD|BGM|SFX)_[A-Z0-9_]+)` \| [^\r\n]+ \| [^\r\n]+ \| 없음: 리소스 미등록 \|$'))
 if ($runtimeRows.Count -ne 9) { $failures.Add("CURRENT_RUNTIME_ROWS: expected=9 actual=$($runtimeRows.Count)") }
-if ($expected.Count -ne 97) { $failures.Add("EXPECTED_PARENT_COUNT: $($expected.Count)") }
-if ($actual.Count -ne 97) { $failures.Add("ACTUAL_PARENT_COUNT: $($actual.Count)") }
+if ($expected.Count -ne 99) { $failures.Add("EXPECTED_PARENT_COUNT: $($expected.Count)") }
+if ($actual.Count -ne 99) { $failures.Add("ACTUAL_PARENT_COUNT: $($actual.Count)") }
 if ($failures.Count -gt 0) {
     $failures | ForEach-Object { Write-Output $_ }
     throw "Audio usage validation failed: $($failures.Count) issue(s)."
