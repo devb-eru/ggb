@@ -15,7 +15,7 @@
 | `V4_WINDOWS_EXPORT` | export preset 이후 | NOT_IMPLEMENTED | Windows debug/release export, artifact smoke test |
 | `V5_PLAYTHROUGH` | 버티컬 슬라이스 이후 | NOT_IMPLEMENTED | 마우스·키보드·접근성·한영 필수 경로 |
 
-현재 게임 구현이 시작되지 않았으므로 `V1~V5`를 통과했다고 주장하지 않는다. 이번 기준선에서 자동 실행되는 것은 `V0_DOCS`뿐이다.
+PR과 `develop`·`main` 푸시에서는 문서 검증과 별도로 [보안 검사](../SECURITY.md)를 실행한다. 두 검사를 통과해도 `V1~V5`의 통과 여부는 따로 확인한다.
 
 ## 3. 로컬 실행
 
