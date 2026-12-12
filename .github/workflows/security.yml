@@ -1,0 +1,57 @@
+name: Security checks
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  security:
+    name: Check new security issues
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - name: Check out Git history without stored credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the trusted policy
+        shell: bash
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$BASE_SHA^{commit}" || { echo "Missing comparison base"; exit 2; }
+          policy="$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # On a PR the merge result is data, not the source of our checks.
+            if git cat-file -e "$BASE_SHA:scripts/security/check.py" 2>/dev/null; then
+              policy="$BASE_SHA"
+            elif [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then
+              echo "The first policy must come from this repository."
+              exit 2
+            fi
+          fi
+          git archive "$policy" scripts/security | tar -x -C "$RUNNER_TEMP"
+          echo "GGB_SECURITY_TOOLS=$RUNNER_TEMP/ggb-tools" >> "$GITHUB_ENV"
+
+      - name: Install checksum-verified scanners
+        run: python3 -I "$RUNNER_TEMP/scripts/security/install_tools.py"
+
+      - name: Test the policy with synthetic data
+        run: python3 -I -B -m unittest discover -s "$RUNNER_TEMP/scripts/security"
+
+      - name: Compare the base to the PR merge result or pushed revision
+        run: python3 -EsB "$RUNNER_TEMP/scripts/security/check.py" "$BASE_SHA" "$GITHUB_SHA"
