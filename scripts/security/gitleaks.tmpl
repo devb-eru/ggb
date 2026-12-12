@@ -1,0 +1,6 @@
+[
+{{- range $i, $item := . -}}
+{{ if $i }},{{ end -}}
+{"file":{{ .File | toJson }},"rule":{{ .RuleID | toJson }},"line":{{ .StartLine }},"key":"{{ .Secret | sha256sum }}"}
+{{- end -}}
+]

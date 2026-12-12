@@ -29,6 +29,7 @@ function Get-RepoRelativePath {
 $markdownRoots = @(
     (Join-Path $repoRoot "README.md"),
     (Join-Path $repoRoot "CONTRIBUTING.md"),
+    (Join-Path $repoRoot "SECURITY.md"),
     (Join-Path $repoRoot "THIRD_PARTY_NOTICES.md"),
     (Join-Path $repoRoot "docs"),
     (Join-Path $repoRoot "ideas"),

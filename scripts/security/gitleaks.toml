@@ -1,0 +1,10 @@
+title = "GGB"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "ggb-discord-webhook"
+description = "Discord webhook credential"
+regex = '''(?i)https://(?:(?:canary|ptb)\.)?discord(?:app)?\.com/api/(?:v[0-9]+/)?webhooks/[0-9]{16,21}/[a-z0-9_.-]{50,}'''
+keywords = ["webhooks"]
