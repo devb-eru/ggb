@@ -1,0 +1,14 @@
+# Optional local CLI only. Select explicitly with -c on a trusted checkout.
+auth: chatgpt
+scan:
+  scope:
+    working_tree: {}
+  exclude_paths:
+    - .worktrees/
+    - _workspace/
+    - builds/
+    - exports/
+    - output/
+    - outputs/
+    - game/.godot/
+    - ideas/md/v04/issues/validation/evidence/
